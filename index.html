@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Fibranett San Lucas - Internet hotspot</title>
 <style>
-  * { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; font-family: Arial, Helvetica, sans-serif; color: #fff;
          background: linear-gradient(160deg, #0a2a52 0%, #123f7a 60%, #1d7ac9 100%); }
   .wrap { max-width: 420px; margin: 0 auto; padding: 18px 16px 30px; }
@@ -87,11 +87,9 @@
     <p>Fibra óptica y radioenlaces de alta potencia: cobertura total, sin importar lo lejos que estés.</p>
   </div>
 
-  <!-- Mensaje de error / estado -->
   <div class="fn-error" id="msg_err"></div>
   <div class="fn-ok" id="msg_ok"></div>
 
-  <!-- Botón principal: login automático de 30 minutos en CoovaChilli -->
   <a class="fn-free" id="btn_free" href="#">
     ⚡ Conectar GRATIS 30 minutos
     <small>Pruébalo ahora, sin registro</small>
@@ -139,23 +137,13 @@
 </div>
 
 <script>
-  // ====== CONFIGURACIÓN PRINCIPAL ======
   var PHONE = "593981137798";
-
-  // Usuario de prueba creado en el router (Services > Hotspot > Local User Management)
   var TRIAL_USER = "prueba";
   var TRIAL_PASS = "prueba";
-
-  // IP y puerto UAM de CoovaChilli (Hotspot Network 192.168.182.0/24 -> gateway 192.168.182.1)
   var DEFAULT_UAMIP = "192.168.182.1";
   var DEFAULT_UAMPORT = "3990";
-
-  // URL de destino tras conectar (si el navegador no trae userurl o para forzar destino)
   var REDIRECT_AFTER_LOGIN = "https://www.google.com";
-
-  // Planes opcionales (déjalo vacío [] para ocultar)
   var PLANES = [];
-  // =====================================
 
   function getParam(name) {
     var m = new RegExp("[?&]" + name + "=([^&]*)").exec(window.location.search);
@@ -167,18 +155,21 @@
   var userurl = getParam("userurl");
   var res = getParam("res");
 
-  // Evitar bucle si userurl apunta al mismo portal cautivo
   var destino = (userurl && userurl.indexOf(window.location.hostname) === -1) ? userurl : REDIRECT_AFTER_LOGIN;
-
   var loginUrl = "http://" + uamip + ":" + uamport + "/logon?username=" +
                  encodeURIComponent(TRIAL_USER) + "&password=" + encodeURIComponent(TRIAL_PASS) +
                  "&userurl=" + encodeURIComponent(destino);
 
   var btnFree = document.getElementById("btn_free");
-  btnFree.setAttribute("href", loginUrl);
-
   var errEl = document.getElementById("msg_err");
   var okEl = document.getElementById("msg_ok");
+
+  btnFree.setAttribute("href", loginUrl);
+  btnFree.addEventListener("click", function (e) {
+    e.preventDefault();
+    errEl.style.display = "none";
+    window.location.href = loginUrl;
+  });
 
   if (res === "failed") {
     errEl.textContent = "No se pudo iniciar la sesión gratuita. Intenta de nuevo o escríbenos por WhatsApp.";
@@ -192,7 +183,6 @@
     btnFree.style.display = "none";
   }
 
-  // ---- WhatsApp ----
   var planElegido = "";
 
   function updateWhatsAppLink() {
