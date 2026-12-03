@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="pragma" content="no-cache" />
+<meta http-equiv="expires" content="-1" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fibranett San Lucas - Internet hotspot</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: Arial, Helvetica, sans-serif; color: #fff;
+         background: linear-gradient(160deg, #0a2a52 0%, #123f7a 60%, #1d7ac9 100%); }
+  .wrap { max-width: 420px; margin: 0 auto; padding: 18px 16px 30px; }
+  .fn-logo { text-align: center; margin-bottom: 10px; background: #fff; border-radius: 12px; padding: 8px; }
+
+  .fn-hero { text-align: center; margin: 14px 0; }
+  .fn-hero h2 { margin: 0 0 6px; font-size: 20px; line-height: 1.2; }
+  .fn-hero h2 span { color: #ffeb3b; }
+  .fn-hero p { margin: 0; font-size: 13px; line-height: 1.4; color: #dbe8f7; }
+
+  .fn-free { display: block; text-align: center; text-decoration: none; background: #ffeb3b; color: #0a2a52 !important;
+             font-weight: bold; font-size: 16px; padding: 14px 10px; border-radius: 8px;
+             box-shadow: 0 4px 12px rgba(255,235,59,.35); }
+  .fn-free small { display: block; font-weight: normal; font-size: 12px; margin-top: 2px; }
+  .fn-error { display: none; text-align: center; font-size: 14px; margin: 10px 0; background: rgba(255,80,80,.25);
+              border: 1px solid #ff6b6b; border-radius: 8px; padding: 8px; }
+  .fn-ok { display: none; text-align: center; font-size: 14px; margin: 10px 0; background: rgba(37,211,102,.25);
+           border: 1px solid #25d366; border-radius: 8px; padding: 8px; }
+
+  .fn-benefits { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 14px 0; }
+  .fn-chip { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); border-radius: 999px;
+             padding: 5px 10px; font-size: 12px; font-weight: bold; }
+
+  .fn-title { text-align: center; font-size: 14px; font-weight: bold; margin: 16px 0 8px; }
+  .fn-service { display: flex; align-items: flex-start; gap: 10px; background: rgba(255,255,255,.13);
+                border: 1px solid rgba(255,255,255,.2); border-radius: 8px; padding: 10px; margin-bottom: 8px;
+                cursor: pointer; transition: background .2s, border-color .2s; }
+  .fn-service:hover { background: rgba(255,255,255,.22); }
+  .fn-service.on { background: rgba(37,211,102,.22); border-color: #25d366; }
+  .fn-service input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: #25d366; cursor: pointer; flex: none; }
+  .fn-service b { display: block; font-size: 14px; }
+  .fn-service span { display: block; font-size: 12px; color: #dbe8f7; margin-top: 2px; line-height: 1.3; }
+
+  .fn-plans { display: none; margin-top: 6px; }
+  .fn-plan { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #fff; color: #0a2a52;
+             border: 2px solid transparent; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; }
+  .fn-plan.on { border-color: #25d366; background: #eafff2; }
+  .fn-plan b { font-size: 14px; display: block; }
+  .fn-plan small { font-size: 12px; color: #4a627f; }
+  .fn-plan .pr { font-size: 18px; font-weight: bold; white-space: nowrap; }
+
+  .fn-steps { display: flex; gap: 6px; margin: 14px 0 6px; }
+  .fn-step { flex: 1; text-align: center; font-size: 11px; line-height: 1.3; color: #dbe8f7; }
+  .fn-step i { display: block; width: 26px; height: 26px; line-height: 26px; margin: 0 auto 4px; border-radius: 50%;
+               background: #22d3b6; color: #0a2a52; font-style: normal; font-weight: bold; font-size: 13px; }
+
+  .btn-whatsapp { display: block; width: 100%; padding: 15px 10px; margin-top: 10px; background-color: #25d366; color: #fff !important;
+                  text-align: center; text-decoration: none; font-weight: bold; border-radius: 8px; font-size: 16px;
+                  box-shadow: 0 4px 10px rgba(37,211,102,.4); animation: fnpulse 2s infinite; }
+  .btn-whatsapp:hover { background-color: #20ba5a; }
+  .fn-wa-note { text-align: center; font-size: 12px; color: #dbe8f7; margin: 8px 0 0; }
+  @keyframes fnpulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,.6); } 70% { box-shadow: 0 0 0 12px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="fn-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" width="280" viewBox="0 0 520 160" role="img" aria-label="FIBR@NETT El Creador de las Telecomunicaciones" style="max-width:100%;height:auto;">
+      <g transform="translate(10, 15)">
+        <circle cx="65" cy="65" r="62" fill="none" stroke="#1d7ac9" stroke-width="6"/>
+        <circle cx="65" cy="65" r="56" fill="none" stroke="#3db5ff" stroke-width="3"/>
+        <circle cx="65" cy="65" r="52" fill="#2bb6ed"/>
+        <path d="M65 20 C 55 45, 75 85, 65 110" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="65" cy="65" r="7" fill="#ffffff"/>
+        <circle cx="65" cy="65" r="3.5" fill="#2bb6ed"/>
+      </g>
+      <text x="155" y="75" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="44" fill="#222222" letter-spacing="1">FIBR</text>
+      <text x="252" y="75" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="46" fill="#222222">@</text>
+      <text x="292" y="75" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="44" fill="#2bb6ed" letter-spacing="1">NETT</text>
+      <text x="157" y="108" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="16" fill="#2bb6ed" letter-spacing="0.5">El Creador de las Telecomunicaciones</text>
+    </svg>
+  </div>
+
+  <div class="fn-hero">
+    <h2>Internet rápido y estable <span>en tu hogar o negocio</span></h2>
+    <p>Fibra óptica y radioenlaces de alta potencia: cobertura total, sin importar lo lejos que estés.</p>
+  </div>
+
+  <!-- Mensaje de error / estado -->
+  <div class="fn-error" id="msg_err"></div>
+  <div class="fn-ok" id="msg_ok"></div>
+
+  <!-- Botón principal: login automático de 30 minutos en CoovaChilli -->
+  <a class="fn-free" id="btn_free" href="#">
+    ⚡ Conectar GRATIS 30 minutos
+    <small>Pruébalo ahora, sin registro</small>
+  </a>
+
+  <div class="fn-benefits">
+    <span class="fn-chip">✔ Fibra óptica</span>
+    <span class="fn-chip">✔ Radioenlace</span>
+    <span class="fn-chip">✔ TV HD</span>
+    <span class="fn-chip">✔ Instalación rápida</span>
+    <span class="fn-chip">✔ Soporte técnico</span>
+  </div>
+
+  <div class="fn-title">¿Qué servicio te interesa?</div>
+
+  <label class="fn-service" for="chk_fibra" id="box_fibra">
+    <input type="checkbox" id="chk_fibra" onchange="updateWhatsAppLink()">
+    <div><b>⚡ Internet por Fibra Óptica</b><span>Para hogares y negocios con cobertura de fibra.</span></div>
+  </label>
+
+  <label class="fn-service" for="chk_radio" id="box_radio">
+    <input type="checkbox" id="chk_radio" onchange="updateWhatsAppLink()">
+    <div><b>📡 Internet por Radioenlace</b><span>Llegamos a zonas alejadas donde otros no llegan.</span></div>
+  </label>
+
+  <label class="fn-service" for="chk_tv" id="box_tv">
+    <input type="checkbox" id="chk_tv" onchange="updateWhatsAppLink()">
+    <div><b>📺 Televisión HD</b><span>Agrega TV a tu plan de internet.</span></div>
+  </label>
+
+  <div class="fn-plans" id="plans">
+    <div class="fn-title">Elige tu plan</div>
+    <div id="plans_list"></div>
+  </div>
+
+  <div class="fn-steps">
+    <div class="fn-step"><i>1</i>Elige tu servicio</div>
+    <div class="fn-step"><i>2</i>Escríbenos por WhatsApp</div>
+    <div class="fn-step"><i>3</i>Agendamos tu instalación</div>
+  </div>
+
+  <a id="btn_wa" href="https://wa.me/593981137798?text=Hola,%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20servicios" class="btn-whatsapp" target="_blank" rel="noopener">💬 Cotizar por WhatsApp</a>
+  <p class="fn-wa-note">Cotización gratis y sin compromiso · Te respondemos rápido</p>
+
+</div>
+
+<script>
+  // ====== CONFIGURACIÓN PRINCIPAL ======
+  var PHONE = "593981137798";
+
+  // Usuario de prueba creado en el router (Services > Hotspot > Local User Management)
+  var TRIAL_USER = "prueba";
+  var TRIAL_PASS = "prueba";
+
+  // IP y puerto UAM de CoovaChilli (Hotspot Network 192.168.182.0/24 -> gateway 192.168.182.1)
+  var DEFAULT_UAMIP = "192.168.182.1";
+  var DEFAULT_UAMPORT = "3990";
+
+  // URL de destino tras conectar (si el navegador no trae userurl o para forzar destino)
+  var REDIRECT_AFTER_LOGIN = "https://www.google.com";
+
+  // Planes opcionales (déjalo vacío [] para ocultar)
+  var PLANES = [];
+  // =====================================
+
+  function getParam(name) {
+    var m = new RegExp("[?&]" + name + "=([^&]*)").exec(window.location.search);
+    return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
+  }
+
+  var uamip = getParam("uamip") || DEFAULT_UAMIP;
+  var uamport = getParam("uamport") || DEFAULT_UAMPORT;
+  var userurl = getParam("userurl");
+  var res = getParam("res");
+
+  // Evitar bucle si userurl apunta al mismo portal cautivo
+  var destino = (userurl && userurl.indexOf(window.location.hostname) === -1) ? userurl : REDIRECT_AFTER_LOGIN;
+
+  var loginUrl = "http://" + uamip + ":" + uamport + "/logon?username=" +
+                 encodeURIComponent(TRIAL_USER) + "&password=" + encodeURIComponent(TRIAL_PASS) +
+                 "&userurl=" + encodeURIComponent(destino);
+
+  var btnFree = document.getElementById("btn_free");
+  btnFree.setAttribute("href", loginUrl);
+
+  var errEl = document.getElementById("msg_err");
+  var okEl = document.getElementById("msg_ok");
+
+  if (res === "failed") {
+    errEl.textContent = "No se pudo iniciar la sesión gratuita. Intenta de nuevo o escríbenos por WhatsApp.";
+    errEl.style.display = "block";
+  } else if (res === "timeout" || res === "logoff") {
+    errEl.textContent = "Tu tiempo de 30 minutos gratis ha finalizado. Cotiza tu plan por WhatsApp para seguir navegando.";
+    errEl.style.display = "block";
+  } else if (res === "already" || res === "success") {
+    okEl.textContent = "¡Conectado! Disfruta tus 30 minutos de internet gratis.";
+    okEl.style.display = "block";
+    btnFree.style.display = "none";
+  }
+
+  // ---- WhatsApp ----
+  var planElegido = "";
+
+  function updateWhatsAppLink() {
+    var selected = [];
+    var map = [["chk_fibra", "box_fibra", "Internet por Fibra Óptica"],
+               ["chk_radio", "box_radio", "Internet por Radioenlace"],
+               ["chk_tv", "box_tv", "Televisión HD"]];
+    for (var i = 0; i < map.length; i++) {
+      var on = document.getElementById(map[i][0]).checked;
+      document.getElementById(map[i][1]).className = "fn-service" + (on ? " on" : "");
+      if (on) selected.push(map[i][2]);
+    }
+    var msg;
+    if (selected.length === 0 && !planElegido) {
+      msg = "Hola, probé el Hotspot de Fibranett y quiero información sobre sus planes de internet.";
+    } else {
+      msg = "Hola, probé el Hotspot de Fibranett y me interesa cotizar:";
+      if (selected.length) msg += " " + selected.join(", ") + ".";
+      if (planElegido) msg += " Plan de interés: " + planElegido + ".";
+    }
+    document.getElementById("btn_wa").setAttribute("href", "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg));
+  }
+
+  function pickPlan(i) {
+    planElegido = (planElegido === PLANES[i].nombre) ? "" : PLANES[i].nombre;
+    var els = document.getElementById("plans_list").children;
+    for (var j = 0; j < els.length; j++) els[j].className = "fn-plan" + (PLANES[j].nombre === planElegido ? " on" : "");
+    updateWhatsAppLink();
+  }
+
+  (function () {
+    if (!PLANES.length) return;
+    var list = document.getElementById("plans_list");
+    for (var i = 0; i < PLANES.length; i++) {
+      var d = document.createElement("div");
+      d.className = "fn-plan";
+      d.innerHTML = "<div><b></b><small></small></div><div class='pr'></div>";
+      d.getElementsByTagName("b")[0].textContent = PLANES[i].nombre;
+      d.getElementsByTagName("small")[0].textContent = PLANES[i].detalle || "";
+      d.getElementsByClassName("pr")[0].textContent = PLANES[i].precio || "";
+      (function (n) { d.onclick = function () { pickPlan(n); }; })(i);
+      list.appendChild(d);
+    }
+    document.getElementById("plans").style.display = "block";
+  })();
+  updateWhatsAppLink();
+</script>
+</body>
+</html>
